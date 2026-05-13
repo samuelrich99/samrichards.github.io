@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sam Richards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #f8f6f1;
+    --surface: #ffffff;
+    --border: rgba(0,0,0,0.08);
+    --border-hover: rgba(0,0,0,0.18);
+    --ink: #1a1a18;
+    --muted: #8a8880;
+    --soft: #c8c4bc;
+    --nmmc: #4a9eff;
+    --nmmc-bg: rgba(74,158,255,0.07);
+    --platfarm: #4ecb8d;
+    --platfarm-bg: rgba(78,203,141,0.07);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 80px 24px 60px;
+  }
+
+  .container { width: 100%; max-width: 500px; }
+
+  .header {
+    margin-bottom: 52px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.1s forwards;
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+
+  .name {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: 52px;
+    letter-spacing: -1px;
+    line-height: 1.05;
+    color: var(--ink);
+    margin-bottom: 20px;
+  }
+
+  .name em { font-style: italic; }
+
+  .bio {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 380px;
+    border-left: 1.5px solid var(--soft);
+    padding-left: 16px;
+  }
+
+  .section-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+
+  .links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 52px;
+  }
+
+  .link-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-radius: 12px;
+    padding: 20px 22px;
+    text-decoration: none;
+    color: var(--ink);
+    border: 0.5px solid var(--border);
+    background: var(--surface);
+    transition: border-color 0.2s, transform 0.18s, background 0.2s;
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .link-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.2s;
+    pointer-events: none;
+  }
+
+  .link-card.nmmc::before     { background: var(--nmmc-bg); }
+  .link-card.platfarm::before { background: var(--platfarm-bg); }
+
+  .link-card:hover { border-color: var(--border-hover); transform: translateY(-2px); }
+  .link-card:hover::before { opacity: 1; }
+
+  .link-card:nth-child(1) { animation-delay: 0.2s; }
+  .link-card:nth-child(2) { animation-delay: 0.32s; }
+
+  .link-left { display: flex; flex-direction: column; gap: 4px; position: relative; }
+
+  .link-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+
+  .link-tag .dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+
+  .nmmc .link-tag     { color: var(--nmmc); }
+  .nmmc .dot          { background: var(--nmmc); }
+  .platfarm .link-tag { color: var(--platfarm); }
+  .platfarm .dot      { background: var(--platfarm); }
+
+  .link-title { font-size: 18px; font-weight: 500; letter-spacing: -0.3px; color: var(--ink); }
+  .link-desc  { font-size: 12px; font-weight: 300; color: var(--muted); margin-top: 1px; }
+
+  .link-arrow {
+    font-size: 20px;
+    color: var(--muted);
+    transition: transform 0.2s, color 0.2s;
+    flex-shrink: 0;
+    margin-left: 16px;
+    position: relative;
+  }
+
+  .nmmc:hover .link-arrow     { transform: translateX(3px); color: var(--nmmc); }
+  .platfarm:hover .link-arrow { transform: translateX(3px); color: var(--platfarm); }
+
+  .divider { height: 0.5px; background: var(--border); margin: 48px 0; }
+
+  .contact-section {
+    opacity: 0;
+    animation: fadeUp 0.7s ease 0.5s forwards;
+  }
+
+  .contact-section .section-label { margin-bottom: 6px; }
+
+  .contact-intro {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--muted);
+    margin-bottom: 24px;
+    line-height: 1.6;
+  }
+
+  .contact-intro a {
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 0.5px solid var(--soft);
+    transition: border-color 0.2s;
+  }
+
+  .contact-intro a:hover { border-color: var(--ink); }
+
+  .form { display: flex; flex-direction: column; gap: 12px; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+  .field { display: flex; flex-direction: column; gap: 6px; }
+
+  .field label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .field input,
+  .field textarea,
+  .field select {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+    -webkit-appearance: none;
+  }
+
+  .field input::placeholder,
+  .field textarea::placeholder { color: var(--soft); }
+
+  .field input:focus,
+  .field textarea:focus,
+  .field select:focus { border-color: rgba(255,255,255,0.25); }
+
+  .field textarea { resize: vertical; min-height: 110px; line-height: 1.6; }
+
+  .field select option { background: #f0ede8; }
+
+  .submit-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--ink);
+    color: var(--bg);
+    border: none;
+    border-radius: 8px;
+    padding: 14px 20px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.15s;
+    margin-top: 4px;
+  }
+
+  .submit-btn:hover   { opacity: 0.88; transform: translateY(-1px); }
+  .submit-btn:active  { transform: scale(0.99); }
+
+  .success-msg {
+    display: none;
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--platfarm);
+    padding: 14px;
+    background: var(--platfarm-bg);
+    border-radius: 8px;
+    border: 0.5px solid rgba(78,203,141,0.2);
+    text-align: center;
+  }
+
+  .footer {
+    margin-top: 60px;
+    font-size: 11px;
+    color: var(--soft);
+    font-weight: 300;
+    letter-spacing: 0.06em;
+    text-align: center;
+    opacity: 0;
+    animation: fadeUp 0.7s ease 0.7s forwards;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 480px) {
+    .name { font-size: 40px; }
+    .form-row { grid-template-columns: 1fr; }
+    body { padding: 60px 20px 48px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <p class="eyebrow">Sam Richards</p>
+    <h1 class="name">Ventures &amp;<br><em>Projects</em></h1>
+    <p class="bio">Building solutions at the intersection of community, technology and sales.</p>
+  </div>
+
+  <p class="section-label">Work</p>
+  <div class="links">
+
+    <a class="link-card nmmc" href="https://www.nomoremissedcalls.uk" target="_blank" rel="noopener">
+      <div class="link-left">
+        <span class="link-tag"><span class="dot"></span>AI Voice Agent</span>
+        <span class="link-title">NoMoreMissedCalls</span>
+        <span class="link-desc">Never lose a customer to a missed call again</span>
+      </div>
+      <span class="link-arrow">→</span>
+    </a>
+
+    <a class="link-card platfarm" href="https://platfarm.uk" target="_blank" rel="noopener">
+      <div class="link-left">
+        <span class="link-tag"><span class="dot"></span>Market Directory</span>
+        <span class="link-title">Platfarm</span>
+        <span class="link-desc">Discover markets across the UK and USA</span>
+      </div>
+      <span class="link-arrow">→</span>
+    </a>
+
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="contact-section" id="contact">
+    <p class="section-label">Get in touch</p>
+    <p class="contact-intro">
+      Drop me a message or email directly at
+      <a href="mailto:srichards077@gmail.com">srichards077@gmail.com</a>
+    </p>
+
+    <form class="form" id="contactForm">
+      <div class="form-row">
+        <div class="field">
+          <label for="fname">Name</label>
+          <input type="text" id="fname" name="name" placeholder="Your name" required>
+        </div>
+        <div class="field">
+          <label for="femail">Email</label>
+          <input type="email" id="femail" name="email" placeholder="your@email.com" required>
+        </div>
+      </div>
+      <div class="field">
+        <label for="fsubject">Regarding</label>
+        <select id="fsubject" name="subject">
+          <option value="">Select a topic</option>
+          <option value="nmmc">NoMoreMissedCalls</option>
+          <option value="platfarm">Platfarm</option>
+          <option value="general">General enquiry</option>
+          <option value="other">Something else</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="fmessage">Message</label>
+        <textarea id="fmessage" name="message" placeholder="What's on your mind?" required></textarea>
+      </div>
+      <button type="submit" class="submit-btn">
+        <span>Send message</span>
+        <span>→</span>
+      </button>
+      <div class="success-msg" id="successMsg">Message sent — I'll be in touch soon.</div>
+    </form>
+  </div>
+
+  <div class="footer">samrichards.github.io</div>
+
+</div>
+<script>
+  const form = document.getElementById('contactForm');
+  const successMsg = document.getElementById('successMsg');
+  const btn = form.querySelector('.submit-btn');
+
+  form.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    btn.querySelector('span').textContent = 'Sending...';
+    btn.disabled = true;
+
+    try {
+      const res = await fetch('https://formspree.io/f/xnjwyqlb', {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { 'Accept': 'application/json' }
+      });
+      if (res.ok) {
+        form.reset();
+        successMsg.style.display = 'block';
+        btn.style.display = 'none';
+      } else {
+        btn.querySelector('span').textContent = 'Something went wrong — try email';
+        btn.disabled = false;
+      }
+    } catch {
+      btn.querySelector('span').textContent = 'Something went wrong — try email';
+      btn.disabled = false;
+    }
+  });
+</script>
+</body>
+</html>
